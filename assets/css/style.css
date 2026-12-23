@@ -1,0 +1,2840 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* =========================================================
+   SALT FARM MANAGEMENT SYSTEM
+   Clean, compact, aligned dashboard design
+========================================================= */
+
+:root {
+    --navy: #0B3C5D;
+    --navy-dark: #062A42;
+    --navy-deep: #041E30;
+    --blue: #0B5E8E;
+    --blue-soft: #EAF5FB;
+    --gold: #C8A45D;
+    --gold-soft: #FFF8E8;
+
+    --bg: #EEF6FA;
+    --card: #FFFFFF;
+    --text: #102A43;
+    --muted: #6B7C93;
+    --border: #DDEAF2;
+
+    --success: #198754;
+    --warning: #F59E0B;
+    --danger: #DC3545;
+    --info: #0EA5E9;
+
+    --radius-sm: 10px; /* 10px = small corner roundness */
+    --radius-md: 14px; /* 14px = medium corner roundness */
+    --radius-lg: 18px; /* 18px = standard card roundness */
+    --radius-xl: 20px; /* 20px = large dashboard card roundness */
+
+    --sidebar-width: 240px; /* 240px = sidebar width */
+    --topbar-height: 58px; /* 58px = top header height */
+
+    --shadow-soft: 0 8px 22px rgba(15, 23, 42, 0.055); /* 0=x, 8px=y, 22px=blur, rgba values are red, green, blue, opacity */
+    --shadow-card: 0 12px 28px rgba(15, 23, 42, 0.07); /* 0=x, 12px=y, 28px=blur, rgba values are red, green, blue, opacity */
+    --shadow-hover: 0 16px 36px rgba(15, 23, 42, 0.09); /* 0=x, 16px=y, 36px=blur, rgba values are red, green, blue, opacity */
+}
+
+/* ---------- BASE ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg, #F6FAFD 0%, #EEF6FA 100%); /* 180deg = top-to-bottom, first color = top, second color = bottom */
+    color: var(--text);
+    font-size: 13px; /* 13px = default system text size */
+    overflow-x: hidden; /* hides horizontal page overflow */
+}
+
+a {
+    text-decoration: none;
+    transition: 0.2s ease; /* 0.2s = hover animation speed */
+}
+
+/* Hide scrollbar but allow scrolling */
+html,
+body,
+.sidebar,
+.main-content,
+.content-area,
+.table-responsive {
+    scrollbar-width: none; /* Firefox scrollbar hidden */
+    -ms-overflow-style: none; /* Internet Explorer / Edge scrollbar hidden */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,
+.content-area::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+    display: none; /* Chrome/Safari scrollbar hidden */
+}
+
+/* ---------- APP LAYOUT ---------- */
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh; /* 100vh = full screen height */
+    background: var(--bg);
+    overflow-x: hidden; /* prevents horizontal page scroll */
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width)); /* full page width minus sidebar width */
+    min-height: 100vh; /* 100vh = full screen height */
+    overflow-x: hidden; /* hides horizontal overflow */
+}
+
+.content-area {
+    padding: 14px 26px 24px; /* 14px = top, 26px = left/right, 24px = bottom */
+    max-width: 100%;
+    overflow-x: hidden; /* prevents content from creating horizontal scrollbar */
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh; /* 100vh = full screen height */
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-dark) 100%); /* 180deg = vertical gradient direction */
+    color: #FFFFFF;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 18px 14px; /* 18px = top/bottom, 14px = left/right */
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 2px 6px 16px; /* 2px = top, 6px = left/right, 16px = bottom */
+    margin-bottom: 14px; /* 14px = space below logo area */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10); /* 1px = border thickness, rgba opacity = soft white line */
+}
+
+.sidebar-logo {
+    width: 118px; /* 118px = logo width */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* 0 = top/bottom, auto = horizontal center */
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32)); /* 0=x, 8px=y, 16px=blur, rgba values are red, green, blue, opacity */
+}
+
+.menu-title,
+.sidebar-section-title {
+    font-size: 10px; /* 10px = sidebar section label size */
+    font-weight: 900;
+    color: #9BB8CA;
+    text-transform: uppercase;
+    letter-spacing: 1.2px; /* 1.2px = spacing between letters */
+    margin: 16px 10px 8px; /* 16px = top, 10px = left/right, 8px = bottom */
+}
+
+.sidebar-link,
+.sidebar-dropdown-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #EAF3FA;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px; /* 10px = space between text group and arrow */
+    padding: 10px 12px; /* 10px = top/bottom, 12px = left/right */
+    border-radius: 13px; /* 13px = menu item roundness */
+    margin-bottom: 4px; /* 4px = space between menu items */
+    font-size: 13px; /* 13px = sidebar menu text size */
+    font-weight: 750;
+    text-align: left;
+    transition: 0.2s ease; /* 0.2s = hover animation speed */
+}
+
+.sidebar-link span,
+.sidebar-dropdown-btn span {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* 10px = space between icon and text */
+}
+
+.sidebar-link i,
+.sidebar-dropdown-btn i {
+    font-size: 15px; /* 15px = sidebar icon size */
+}
+
+.sidebar-link:hover,
+.sidebar-dropdown-btn:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.12); /* rgba opacity = hover brightness */
+    color: #FFFFFF;
+}
+
+.sidebar-dropdown-btn[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(180deg); /* 180deg = arrow rotation when menu is open */
+}
+
+.sidebar-dropdown-btn .bi-chevron-down {
+    transition: 0.2s ease; /* 0.2s = arrow rotation speed */
+}
+
+.sidebar-submenu {
+    padding-left: 10px; /* 10px = submenu indent */
+    margin: 3px 0 8px; /* 3px = top, 0 = left/right, 8px = bottom */
+}
+
+.sidebar-submenu a {
+    display: block;
+    color: #C7DCEC;
+    padding: 8px 12px 8px 27px; /* 8px = top, 12px = right, 8px = bottom, 27px = left indent */
+    border-radius: 10px; /* 10px = submenu item roundness */
+    margin-bottom: 2px; /* 2px = space between submenu items */
+    font-size: 12.5px; /* 12.5px = submenu text size */
+    font-weight: 650;
+}
+
+.sidebar-submenu a:hover,
+.sidebar-submenu a.active {
+    background: rgba(255, 255, 255, 0.10); /* rgba opacity = submenu hover brightness */
+    color: #FFFFFF;
+}
+
+/* ---------- TOPBAR ---------- */
+
+.topbar {
+    height: var(--topbar-height);
+    background: rgba(255, 255, 255, 0.96); /* rgba opacity = white transparency */
+    backdrop-filter: blur(16px); /* 16px = glass blur strength */
+    border-bottom: 1px solid var(--border); /* 1px = bottom border thickness */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px; /* 18px = space between search and profile */
+    padding: 0 28px; /* 0 = top/bottom, 28px = left/right */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.search-box,
+.topbar-search {
+    width: 360px; /* 360px = search bar width */
+    max-width: 100%;
+    position: relative;
+}
+
+.search-box input,
+.topbar-search input {
+    width: 100%;
+    height: 38px; /* 38px = search bar height */
+    border: 1px solid var(--border); /* 1px = border thickness */
+    border-radius: 999px; /* 999px = pill shape */
+    background: #F8FBFD;
+    padding: 8px 16px; /* 8px = top/bottom, 16px = left/right */
+    outline: none;
+    font-size: 13px; /* 13px = search text size */
+    color: var(--text);
+}
+
+.search-box input:focus,
+.topbar-search input:focus {
+    border-color: #BFD7E8;
+    box-shadow: 0 0 0 4px rgba(11, 94, 142, 0.08); /* 0=x, 0=y, 0=blur, 4px=spread, rgba values are red, green, blue, opacity */
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* 12px = space between name and avatar */
+}
+
+.topbar-user-name {
+    font-size: 13px; /* 13px = username size */
+    font-weight: 900;
+    color: var(--text);
+    text-align: right;
+}
+
+.topbar-user-role {
+    font-size: 12px; /* 12px = role text size */
+    color: var(--muted);
+    text-align: right;
+}
+
+.topbar-avatar {
+    width: 40px; /* 40px = avatar width */
+    height: 40px; /* 40px = avatar height */
+    border-radius: 50%; /* 50% = circle */
+    background: var(--navy);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- PAGE HEADER ---------- */
+
+.page-header {
+    background: var(--card);
+    border: 1px solid var(--border); /* 1px = border thickness */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 15px 20px; /* 15px = top/bottom, 20px = left/right */
+    margin-bottom: 14px; /* 14px = space below page header */
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px; /* 20px = distance from left */
+    width: 70px; /* 70px = gold line width */
+    height: 3px; /* 3px = gold line height */
+    background: linear-gradient(90deg, var(--gold), #EAD7B0); /* 90deg = left-to-right gradient */
+    border-radius: 999px; /* 999px = pill shape */
+}
+
+.page-title,
+h1 {
+    font-size: 22px; /* 22px = page title size */
+    font-weight: 900;
+    letter-spacing: -0.55px; /* -0.55px = tighter title spacing */
+    color: #0F172A;
+    margin: 0;
+    line-height: 1.15; /* 1.15 = title line spacing */
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 13px; /* 13px = subtitle size */
+    margin: 4px 0 0; /* 4px = top, 0 = right/bottom/left */
+}
+
+/* ---------- CARDS ---------- */
+
+.card,
+.card-modern,
+.card-clean,
+.stat-card,
+.table-card,
+.premium-box {
+    background: var(--card);
+    border: 1px solid var(--border) !important; /* 1px = border thickness */
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-modern,
+.card-clean-body,
+.card-body {
+    padding: 16px; /* 16px = card inner spacing */
+}
+
+.card-header,
+.card-clean-header {
+    background: #F8FBFD !important;
+    border-bottom: 1px solid var(--border) !important; /* 1px = divider thickness */
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    padding: 12px 16px; /* 12px = top/bottom, 16px = left/right */
+    font-size: 15px; /* 15px = card header text size */
+    font-weight: 900;
+    color: var(--text) !important;
+}
+
+.card-clean-title {
+    font-size: 15px; /* 15px = card title size */
+    font-weight: 900;
+    margin: 0;
+    color: var(--text);
+}
+
+.card-clean-subtitle {
+    font-size: 12px; /* 12px = card subtitle size */
+    color: var(--muted);
+    margin: 2px 0 0; /* 2px = top spacing */
+}
+
+/* ---------- SUMMARY / STAT CARDS ---------- */
+
+.summary-grid,
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 = number of dashboard columns */
+    gap: 12px; /* 12px = space between cards */
+    margin-bottom: 14px; /* 14px = space below grid */
+}
+
+.metric-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)); /* 6 = home dashboard card columns */
+}
+
+.summary-card,
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border) !important; /* 1px = border thickness */
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-soft);
+    padding: 14px 16px; /* 14px = top/bottom, 16px = left/right */
+    min-height: 112px; /* 112px = card height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s ease; /* 0.2s = hover animation speed */
+}
+
+.summary-card:hover,
+.stat-card:hover,
+.card-modern:hover {
+    transform: translateY(-2px); /* -2px = slight lift on hover */
+    box-shadow: var(--shadow-hover);
+}
+
+.summary-icon,
+.stat-icon {
+    width: 34px; /* 34px = icon box width */
+    height: 34px; /* 34px = icon box height */
+    border-radius: 11px; /* 11px = icon box roundness */
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px; /* 14px = icon size */
+    margin-bottom: 8px; /* 8px = space below icon */
+}
+
+.summary-label,
+.stat-label {
+    font-size: 11px; /* 11px = card label size */
+    font-weight: 900;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px; /* 0.4px = letter spacing */
+    margin-bottom: 4px; /* 4px = space below label */
+}
+
+.summary-value,
+.stat-value {
+    font-size: 21px; /* 21px = main number size */
+    font-weight: 900;
+    letter-spacing: -0.45px; /* -0.45px = tighter number spacing */
+    color: #0F172A;
+    line-height: 1.1; /* 1.1 = number line spacing */
+}
+
+.summary-note,
+.stat-note {
+    font-size: 12px; /* 12px = note text size */
+    color: var(--muted);
+    margin-top: 4px; /* 4px = space above note */
+}
+
+/* ---------- HOME DASHBOARD ---------- */
+
+.home-wrap {
+    display: grid;
+    gap: 14px; /* 14px = space between home sections */
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.55fr); /* left column = flexible, right column = smaller */
+    gap: 14px; /* 14px = space between columns */
+    align-items: start;
+}
+
+.home-card-body {
+    padding: 14px 16px; /* 14px = top/bottom, 16px = left/right */
+}
+
+.chart-box {
+    height: 235px; /* 235px = chart height */
+    position: relative;
+}
+
+.farm-preview-image,
+.farm-preview-empty {
+    width: 100%;
+    height: 155px; /* 155px = farm preview image height */
+    object-fit: cover;
+    border-radius: 14px; /* 14px = image roundness */
+    border: 1px solid var(--border); /* 1px = border thickness */
+    background: #F8FBFD;
+}
+
+.farm-preview-empty {
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.mini-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 = number of mini info columns */
+    gap: 8px; /* 8px = space between mini boxes */
+    margin-top: 10px; /* 10px = space above mini boxes */
+}
+
+.mini-info-box {
+    background: #F8FBFD;
+    border: 1px solid var(--border); /* 1px = border thickness */
+    border-radius: 12px; /* 12px = mini box roundness */
+    padding: 10px; /* 10px = mini box inside spacing */
+}
+
+.mini-label {
+    font-size: 10.5px; /* 10.5px = mini label size */
+    font-weight: 900;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.35px; /* 0.35px = letter spacing */
+    margin-bottom: 4px; /* 4px = space below label */
+}
+
+.mini-value {
+    font-size: 12.5px; /* 12.5px = mini value size */
+    font-weight: 850;
+    color: var(--text);
+}
+
+.empty-dashboard {
+    padding: 30px 18px; /* 30px = top/bottom, 18px = left/right */
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- TOOLBAR / SEARCH ---------- */
+
+.toolbar-clean,
+.orders-toolbar,
+.inventory-toolbar,
+.schedule-toolbar,
+.notif-toolbar,
+.toolbar-card {
+    background: var(--card);
+    border: 1px solid var(--border); /* 1px = border thickness */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 12px 16px; /* 12px = top/bottom, 16px = left/right */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px; /* 12px = space between title and search */
+    flex-wrap: wrap;
+    margin-bottom: 14px; /* 14px = space below toolbar */
+}
+
+.toolbar-title {
+    font-size: 15px; /* 15px = toolbar title size */
+    font-weight: 900;
+    margin: 0;
+    color: var(--text);
+}
+
+.search-modern,
+.orders-search,
+.inventory-search,
+.schedule-search,
+.notif-search,
+.browse-search {
+    position: relative;
+    width: 330px; /* 330px = search input width */
+    max-width: 100%;
+}
+
+.search-modern i,
+.orders-search i,
+.inventory-search i,
+.schedule-search i,
+.notif-search i,
+.browse-search i {
+    position: absolute;
+    left: 14px; /* 14px = icon distance from left */
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px; /* 14px = search icon size */
+}
+
+.search-modern input,
+.orders-search input,
+.inventory-search input,
+.schedule-search input,
+.notif-search input,
+.browse-search input {
+    width: 100%;
+    height: 39px; /* 39px = search input height */
+    border-radius: 14px; /* 14px = input roundness */
+    border: 1px solid var(--border); /* 1px = border thickness */
+    background: #FBFCFD;
+    padding: 8px 14px 8px 40px; /* 8px = top, 14px = right, 8px = bottom, 40px = left */
+    outline: none;
+    font-size: 13px; /* 13px = search text size */
+}
+
+.search-modern input:focus,
+.orders-search input:focus,
+.inventory-search input:focus,
+.schedule-search input:focus,
+.notif-search input:focus,
+.browse-search input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(200, 164, 93, 0.13); /* 0=x, 0=y, 0=blur, 4px=spread, rgba values are red, green, blue, opacity */
+}
+
+/* ---------- TABLES ---------- */
+
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-lg); /* 18px = table wrapper roundness */
+}
+
+.table-modern,
+.table-card table,
+.orders-table,
+.inventory-table,
+.schedule-table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.home-table {
+    min-width: 620px; /* 620px = keeps home tables readable without making page too wide */
+}
+
+.table-card,
+.table-modern {
+    overflow: hidden;
+}
+
+.table thead th,
+.table-modern thead th,
+.orders-table th,
+.inventory-table th,
+.schedule-table th {
+    background: #F8FAFC;
+    color: #334155;
+    font-weight: 900;
+    font-size: 11.5px; /* 11.5px = table header size */
+    text-transform: uppercase;
+    letter-spacing: 0.35px; /* 0.35px = header letter spacing */
+    border-bottom: 1px solid var(--border); /* 1px = divider thickness */
+    padding: 11px 12px; /* 11px = top/bottom, 12px = left/right */
+    white-space: nowrap;
+}
+
+.table tbody td,
+.table-modern tbody td,
+.orders-table td,
+.inventory-table td,
+.schedule-table td {
+    padding: 11px 12px; /* 11px = top/bottom, 12px = left/right */
+    vertical-align: middle;
+    font-size: 12.5px; /* 12.5px = table body text size */
+    color: var(--text);
+    border-bottom: 1px solid #EEF3F7; /* 1px = row divider thickness */
+}
+
+.table tbody tr:hover,
+.table-hover tbody tr:hover,
+.table-modern tbody tr:hover,
+.orders-table tbody tr:hover,
+.inventory-table tbody tr:hover,
+.schedule-table tbody tr:hover {
+    background: #FAFCFD;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+    border-radius: 11px; /* 11px = button corner roundness */
+    font-weight: 800;
+    padding: 7px 12px; /* 7px = top/bottom, 12px = left/right */
+    font-size: 12.5px; /* 12.5px = button text size */
+    transition: 0.2s ease; /* 0.2s = hover animation speed */
+}
+
+.btn:hover {
+    transform: translateY(-1px); /* -1px = small hover lift */
+}
+
+.btn-sm {
+    padding: 5px 9px; /* 5px = top/bottom, 9px = left/right */
+    font-size: 12px; /* 12px = small button text size */
+    border-radius: 10px; /* 10px = small button roundness */
+}
+
+.btn-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-primary:hover {
+    background: var(--navy-dark);
+    border-color: var(--navy-dark);
+}
+
+.btn-success {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.btn-warning {
+    background: var(--warning);
+    border-color: var(--warning);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-outline-primary {
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-outline-primary:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+}
+
+.btn-outline-secondary {
+    border-color: #CBD8E3;
+    color: #475569;
+    background: #FFFFFF;
+}
+
+.btn-outline-secondary:hover {
+    background: #F4F8FB;
+    border-color: #B8C9D6;
+    color: var(--text);
+}
+
+/* ---------- FORMS ---------- */
+
+.form-label {
+    font-size: 13px; /* 13px = form label size */
+    font-weight: 850;
+    color: #1F2937;
+    margin-bottom: 6px; /* 6px = space below label */
+}
+
+.form-control,
+.form-select {
+    height: 42px; /* 42px = input height */
+    border-radius: 13px; /* 13px = input corner roundness */
+    border: 1px solid var(--border); /* 1px = border thickness */
+    padding: 8px 12px; /* 8px = top/bottom, 12px = left/right */
+    font-size: 13px; /* 13px = input text size */
+    background-color: #FFFFFF;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(200, 164, 93, 0.13); /* 0=x, 0=y, 0=blur, 4px=spread, rgba values are red, green, blue, opacity */
+}
+
+.form-check-input {
+    width: 16px; /* 16px = checkbox width */
+    height: 16px; /* 16px = checkbox height */
+    margin-top: 4px; /* 4px = checkbox vertical position */
+}
+
+.form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+/* ---------- BADGES ---------- */
+
+.badge,
+.badge-soft,
+.status-pill {
+    border-radius: 999px; /* 999px = pill shape */
+    padding: 6px 10px; /* 6px = top/bottom, 10px = left/right */
+    font-weight: 900;
+    font-size: 11px; /* 11px = badge text size */
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.soft-green,
+.status-green {
+    background: #EAF8F0;
+    color: #16834A;
+}
+
+.soft-orange,
+.status-orange {
+    background: #FFF4DE;
+    color: #9A5B00;
+}
+
+.soft-blue,
+.status-blue {
+    background: #EAF4FF;
+    color: #1D5FAE;
+}
+
+.soft-cyan {
+    background: #ECFEFF;
+    color: #0E7490;
+}
+
+.soft-red,
+.status-red {
+    background: #FDECEC;
+    color: #B42318;
+}
+
+.soft-gray,
+.status-gray {
+    background: #EEF2F6;
+    color: #52616B;
+}
+
+/* ---------- FARM / IMAGE CARDS ---------- */
+
+.home-farm-photo,
+.farm-card-photo,
+.preview-photo,
+.farm-preview-photo {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.home-farm-photo {
+    height: 190px; /* 190px = home farm image height */
+    border-radius: 14px; /* 14px = image corner roundness */
+}
+
+.farm-card-photo,
+.farm-image-box {
+    height: 175px; /* 175px = marketplace card image height */
+}
+
+.farm-card-photo {
+    border-radius: 16px 16px 0 0; /* top-left, top-right, bottom-right, bottom-left */
+}
+
+.my-farm-photo-box {
+    width: 380px; /* 380px = my farm photo box width */
+    max-width: 100%;
+    height: 220px; /* 220px = my farm photo box height */
+    margin: 0 auto 20px; /* 0 = top, auto = center left/right, 20px = bottom */
+    overflow: hidden;
+    border-radius: 16px; /* 16px = photo box roundness */
+    box-shadow: var(--shadow-soft);
+    background: #F8FAFC;
+    border: 1px solid var(--border); /* 1px = border thickness */
+}
+
+.my-farm-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.farm-card-placeholder,
+.home-farm-placeholder,
+.my-farm-photo-placeholder,
+.preview-placeholder {
+    background: #F8FAFC;
+    border: 1px solid var(--border); /* 1px = border thickness */
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.farm-card-placeholder {
+    height: 175px; /* 175px = farm card placeholder height */
+    border-radius: 16px 16px 0 0; /* top-left, top-right, bottom-right, bottom-left */
+}
+
+.home-farm-placeholder {
+    height: 190px; /* 190px = home placeholder height */
+    border-radius: 14px; /* 14px = placeholder roundness */
+}
+
+.my-farm-photo-placeholder {
+    height: 100%;
+}
+
+/* ---------- QUICK ACTIONS ---------- */
+
+.quick-action {
+    border: 1px solid var(--border); /* 1px = border thickness */
+    border-radius: 14px; /* 14px = quick action corner roundness */
+    padding: 12px; /* 12px = inside spacing */
+    color: var(--text);
+    background: #FFFFFF;
+    display: block;
+    transition: 0.2s ease; /* 0.2s = hover animation speed */
+    font-size: 13px; /* 13px = text size */
+    font-weight: 850;
+}
+
+.quick-action:hover {
+    transform: translateY(-2px); /* -2px = hover lift */
+    box-shadow: var(--shadow-soft);
+    color: var(--navy);
+}
+
+/* ---------- EMPTY / ALERT ---------- */
+
+.empty-state {
+    padding: 42px 18px; /* 42px = top/bottom, 18px = left/right */
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 36px; /* 36px = empty icon size */
+    color: #9FB3C8;
+    margin-bottom: 10px; /* 10px = space below icon */
+}
+
+.alert {
+    border-radius: 14px; /* 14px = alert corner roundness */
+    font-size: 13px; /* 13px = alert text size */
+    font-weight: 700;
+}
+
+/* ---------- SWEETALERT ---------- */
+
+.swal2-popup {
+    width: 360px !important; /* 360px = popup width */
+    padding: 24px !important; /* 24px = popup inside spacing */
+    border-radius: 16px !important; /* 16px = popup corner roundness */
+    font-family: 'Inter', sans-serif !important;
+}
+
+.swal2-title {
+    font-size: 21px !important; /* 21px = popup title size */
+    font-weight: 850 !important;
+    color: #172033 !important;
+}
+
+.swal2-html-container {
+    font-size: 14px !important; /* 14px = popup message size */
+    color: #52616B !important;
+}
+
+.swal2-confirm,
+.swal2-cancel {
+    border-radius: 10px !important; /* 10px = popup button roundness */
+    padding: 8px 22px !important; /* 8px = top/bottom, 22px = left/right */
+    font-size: 13px !important; /* 13px = popup button text size */
+    box-shadow: none !important;
+}
+
+/* ---------- AUTH PAGES ---------- */
+
+.auth-card {
+    border-radius: 20px; /* 20px = auth card corner roundness */
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border); /* 1px = border thickness */
+}
+
+.auth-title {
+    color: var(--navy);
+    font-weight: 900;
+    letter-spacing: -0.5px; /* -0.5px = tighter title spacing */
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1200px) {
+    .metric-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 = columns on medium screens */
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 = columns on medium screens */
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr; /* 1fr = stack home grid */
+    }
+}
+
+@media (max-width: 900px) {
+    .app-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%; /* 100% = full width sidebar on mobile */
+        height: auto;
+        min-height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .topbar {
+        height: auto;
+        min-height: 58px; /* 58px = minimum mobile topbar height */
+        padding: 12px 18px; /* 12px = top/bottom, 18px = left/right */
+        flex-wrap: wrap;
+    }
+
+    .content-area {
+        padding: 16px; /* 16px = mobile content spacing */
+    }
+
+    .metric-grid,
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 = mobile landscape columns */
+        gap: 12px; /* 12px = smaller mobile gap */
+    }
+
+    .search-box,
+    .topbar-search,
+    .search-modern,
+    .orders-search,
+    .inventory-search,
+    .schedule-search,
+    .notif-search,
+    .browse-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .metric-grid,
+    .summary-grid {
+        grid-template-columns: 1fr; /* 1fr = single column on small phones */
+    }
+
+    .page-title,
+    h1 {
+        font-size: 20px; /* 20px = mobile page title size */
+    }
+
+    .mini-info {
+        grid-template-columns: 1fr; /* 1fr = mini info stack */
+    }
+
+    .card-body,
+    .card-modern,
+    .card-clean-body,
+    .home-card-body {
+        padding: 14px; /* 14px = smaller mobile card spacing */
+    }
+}
+/* =====================================================================
+   UI POLISH: page transitions, active-nav highlight, hover effects,
+   notification badge/status
+   ===================================================================== */
+
+/* ---------- Page transitions ---------- */
+/* Applies to every page automatically since .content-area is rendered
+   by includes/header.php/footer.php on every dashboard page. Pure
+   CSS, no JS — stays fast and never blocks interaction. */
+.content-area {
+    animation: sf-page-fade-in 0.28s ease both;
+}
+
+@keyframes sf-page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content-area {
+        animation: none;
+    }
+}
+
+/* ---------- Active nav highlight (distinct from hover) ---------- */
+.sidebar-link.active,
+.sidebar-dropdown-btn.active {
+    background: rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    font-weight: 800;
+    border-left: 3px solid var(--gold);
+    padding-left: 9px; /* 12px - 3px border, keeps text aligned */
+}
+
+.sidebar-link.active i {
+    color: var(--gold);
+}
+
+.sidebar-submenu a.active {
+    background: rgba(0, 0, 0, 0.22);
+    color: #FFFFFF;
+    font-weight: 800;
+    border-left: 2px solid var(--gold);
+    padding-left: 25px; /* 27px - 2px border */
+}
+
+/* ---------- Notification badge ---------- */
+.sidebar-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #E4572E;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* ---------- Hover effects: buttons ---------- */
+.btn {
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+    box-shadow: 0 4px 10px rgba(11, 60, 93, 0.14);
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ---------- Hover effects: cards ---------- */
+.card,
+.card-modern,
+.card-clean,
+.premium-box {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* ---------- Hover effects: tables ---------- */
+.table tbody tr,
+.schedule-table tbody tr,
+.home-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover,
+.schedule-table tbody tr:hover,
+.home-table tbody tr:hover {
+    background-color: #F5F9FC;
+}
+
+/* Notification item hover/unread styling lives in
+   user/notifications.php's own <style> block (its markup uses
+   .sf-notif-item, not a shared class) — see that file for
+   .sf-notif-item.unread / .sf-notif-item:hover. */
+
+   /* =========================================================
+   UI REDESIGN — STEP 1
+   Minimal blue + white shared design system
+   Safe visual overrides only
+========================================================= */
+
+:root {
+    --navy: #123F63;
+    --navy-dark: #0D334F;
+    --navy-deep: #0A2A42;
+
+    --blue: #2563A6;
+    --blue-main: #2563A6;
+    --blue-hover: #1F568F;
+    --blue-light: #EAF3FB;
+    --blue-soft: #F3F8FC;
+
+    --bg: #F5F8FB;
+    --card: #FFFFFF;
+
+    --text: #172A3A;
+    --muted: #708090;
+    --border: #E2EAF0;
+
+    --success: #22875A;
+    --warning: #D89322;
+    --danger: #C94A4A;
+    --info: #3A84C3;
+
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 14px;
+
+    --sidebar-width: 220px;
+    --topbar-height: 58px;
+
+    --shadow-soft: 0 2px 8px rgba(23, 42, 58, 0.045);
+    --shadow-card: 0 5px 16px rgba(23, 42, 58, 0.055);
+    --shadow-hover: 0 8px 20px rgba(23, 42, 58, 0.075);
+}
+
+
+/* ---------- PAGE ---------- */
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #F5F8FB;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.app-wrapper {
+    background: #F5F8FB;
+}
+
+.content-area {
+    padding: 18px 24px 28px;
+}
+
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    background: #0E3855;
+    padding: 16px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-brand {
+    padding: 4px 6px 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-logo {
+    width: 100px;
+    filter: none;
+}
+
+.menu-title,
+.sidebar-section-title {
+    color: #91AABD;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 18px 10px 7px;
+}
+
+.sidebar-link,
+.sidebar-dropdown-btn {
+    color: #DCE8F0;
+    min-height: 40px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    margin-bottom: 3px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.sidebar-link span,
+.sidebar-dropdown-btn span {
+    gap: 9px;
+}
+
+.sidebar-link i,
+.sidebar-dropdown-btn i {
+    font-size: 14px;
+    color: #AAC1D1;
+}
+
+.sidebar-link:hover,
+.sidebar-dropdown-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #FFFFFF;
+}
+
+.sidebar-link:hover i,
+.sidebar-dropdown-btn:hover i {
+    color: #FFFFFF;
+}
+
+.sidebar-link.active,
+.sidebar-dropdown-btn.active {
+    background: #194E75;
+    color: #FFFFFF;
+    border-left: 0;
+    padding-left: 11px;
+    box-shadow: none;
+}
+
+.sidebar-link.active i {
+    color: #FFFFFF;
+}
+
+.sidebar-submenu {
+    padding-left: 5px;
+    margin: 2px 0 7px;
+}
+
+.sidebar-submenu a {
+    color: #BFD0DC;
+    padding: 7px 10px 7px 35px;
+    border-radius: 7px;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sidebar-submenu a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+}
+
+.sidebar-submenu a.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border-left: 0;
+    padding-left: 35px;
+    font-weight: 650;
+}
+
+
+/* ---------- TOPBAR ---------- */
+
+.topbar {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(23, 42, 58, 0.025);
+    backdrop-filter: blur(10px);
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.topbar-avatar,
+.top-profile-avatar {
+    background: #123F63;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 2
+   Role-based sidebar themes
+========================================================= */
+
+/* ---------- BUYER / SELLER ---------- */
+
+.theme-buyer .sidebar,
+.theme-seller .sidebar {
+    background: linear-gradient(
+        180deg,
+        #F8FBFF 0%,
+        #EEF6FF 100%
+    );
+
+    color: #17324D;
+    border-right: 1px solid #DCE8F3;
+    box-shadow: 6px 0 22px rgba(38, 91, 140, 0.05);
+}
+
+.theme-buyer .sidebar-brand,
+.theme-seller .sidebar-brand {
+    border-bottom: 1px solid #DDE8F1;
+}
+
+.theme-buyer .sidebar-logo,
+.theme-seller .sidebar-logo {
+    filter: none;
+}
+
+.theme-buyer .menu-title,
+.theme-buyer .sidebar-section-title,
+.theme-seller .menu-title,
+.theme-seller .sidebar-section-title {
+    color: #7890A5;
+}
+
+.theme-buyer .sidebar-link,
+.theme-buyer .sidebar-dropdown-btn,
+.theme-seller .sidebar-link,
+.theme-seller .sidebar-dropdown-btn {
+    color: #40586D;
+}
+
+.theme-buyer .sidebar-link i,
+.theme-buyer .sidebar-dropdown-btn i,
+.theme-seller .sidebar-link i,
+.theme-seller .sidebar-dropdown-btn i {
+    color: #6F8BA4;
+}
+
+.theme-buyer .sidebar-link:hover,
+.theme-buyer .sidebar-dropdown-btn:hover,
+.theme-seller .sidebar-link:hover,
+.theme-seller .sidebar-dropdown-btn:hover {
+    background: #E6F1FB;
+    color: #174F7A;
+}
+
+.theme-buyer .sidebar-link:hover i,
+.theme-buyer .sidebar-dropdown-btn:hover i,
+.theme-seller .sidebar-link:hover i,
+.theme-seller .sidebar-dropdown-btn:hover i {
+    color: #236A9D;
+}
+
+.theme-buyer .sidebar-link.active,
+.theme-buyer .sidebar-dropdown-btn.active,
+.theme-seller .sidebar-link.active,
+.theme-seller .sidebar-dropdown-btn.active {
+    background: #D9ECFA;
+    color: #164D73;
+}
+
+.theme-buyer .sidebar-link.active i,
+.theme-seller .sidebar-link.active i {
+    color: #164D73;
+}
+
+
+/* ---------- ADMIN ---------- */
+
+.theme-admin .sidebar {
+    background: linear-gradient(
+        180deg,
+        #173F63 0%,
+        #0F3150 100%
+    );
+
+    color: #FFFFFF;
+}
+
+.theme-admin .sidebar-link.active,
+.theme-admin .sidebar-dropdown-btn.active {
+    background: #275E8A;
+}
+
+
+/* ---------- SUPER ADMIN ---------- */
+
+.theme-superadmin .sidebar {
+    background: linear-gradient(
+        180deg,
+        #0A2035 0%,
+        #061726 100%
+    );
+
+    color: #FFFFFF;
+}
+
+.theme-superadmin .sidebar-link.active,
+.theme-superadmin .sidebar-dropdown-btn.active {
+    background: #163C5C;
+}
+
+
+/* ---------- BUYER / SELLER MODE SWITCH ---------- */
+
+.theme-buyer .view-switcher,
+.theme-seller .view-switcher {
+    background: #E7F0F8;
+    border: 1px solid #D7E4EE;
+    border-radius: 10px;
+    padding: 3px;
+}
+
+.theme-buyer .view-switch-btn,
+.theme-seller .view-switch-btn {
+    color: #657C90;
+    border-radius: 8px;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.theme-buyer .view-switch-btn:hover,
+.theme-seller .view-switch-btn:hover {
+    color: #174F7A;
+}
+
+.theme-buyer .view-switch-btn.active,
+.theme-seller .view-switch-btn.active {
+    background: #2B6F9F;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(43, 111, 159, 0.16);
+}
+
+
+/* ---------- BUYER / SELLER SUBMENUS ---------- */
+
+.theme-buyer .sidebar-submenu a,
+.theme-seller .sidebar-submenu a {
+    color: #6A8194;
+}
+
+.theme-buyer .sidebar-submenu a:hover,
+.theme-buyer .sidebar-submenu a.active,
+.theme-seller .sidebar-submenu a:hover,
+.theme-seller .sidebar-submenu a.active {
+    background: #E6F1FB;
+    color: #174F7A;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 2.1
+   Buyer / Seller sidebar proportions
+========================================================= */
+
+.theme-buyer .sidebar-brand,
+.theme-seller .sidebar-brand {
+    min-height: 108px;
+    padding: 20px 18px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-buyer .sidebar-logo,
+.theme-seller .sidebar-logo {
+    width: 92px;
+    max-width: 92px;
+    height: auto;
+}
+
+.theme-buyer .view-switcher,
+.theme-seller .view-switcher {
+    margin: 10px 14px 16px;
+    min-height: 48px;
+    padding: 4px;
+}
+
+.theme-buyer .view-switch-btn,
+.theme-seller .view-switch-btn {
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    line-height: 1.15;
+}
+
+.theme-buyer .sidebar-link,
+.theme-buyer .sidebar-dropdown-btn,
+.theme-seller .sidebar-link,
+.theme-seller .sidebar-dropdown-btn {
+    min-height: 38px;
+    border-radius: 8px;
+}
+
+.theme-buyer .menu-title,
+.theme-seller .menu-title {
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 3
+   Topbar styling
+========================================================= */
+
+.theme-buyer .topbar,
+.theme-seller .topbar {
+    min-height: 74px;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #DCE8F3;
+    box-shadow: 0 4px 16px rgba(38, 91, 140, 0.04);
+}
+
+.theme-buyer .topbar-search-wrap,
+.theme-seller .topbar-search-wrap {
+    width: 430px;
+}
+
+.theme-buyer .topbar-search-form,
+.theme-seller .topbar-search-form {
+    height: 42px;
+    background: #F7FAFD;
+    border: 1px solid #D9E6EF;
+    border-radius: 14px;
+    padding: 4px 5px 4px 14px;
+    box-shadow: none;
+}
+
+.theme-buyer .topbar-search-form:focus-within,
+.theme-seller .topbar-search-form:focus-within {
+    background: #FFFFFF;
+    border-color: #AFCFE4;
+    box-shadow: 0 0 0 4px rgba(43, 111, 159, 0.08);
+}
+
+.theme-buyer .topbar-search-icon,
+.theme-seller .topbar-search-icon {
+    color: #6F8BA4;
+}
+
+.theme-buyer .topbar-search-input,
+.theme-seller .topbar-search-input {
+    color: #1B3449;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.theme-buyer .topbar-search-input::placeholder,
+.theme-seller .topbar-search-input::placeholder {
+    color: #8AA0B2;
+}
+
+.theme-buyer .topbar-search-btn,
+.theme-seller .topbar-search-btn {
+    min-width: 72px;
+    height: 32px;
+    background: #2B6F9F;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.theme-buyer .topbar-search-btn:hover,
+.theme-seller .topbar-search-btn:hover {
+    background: #215F8B;
+}
+
+.theme-buyer .top-profile-link,
+.theme-seller .top-profile-link {
+    padding: 4px 6px;
+    border-radius: 12px;
+}
+
+.theme-buyer .top-profile-link:hover,
+.theme-seller .top-profile-link:hover {
+    background: #F1F7FB;
+}
+
+.theme-buyer .top-profile-name,
+.theme-seller .top-profile-name {
+    color: #17324D;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.theme-buyer .top-profile-avatar,
+.theme-seller .top-profile-avatar {
+    width: 38px;
+    height: 38px;
+    background: #2B6F9F;
+    box-shadow: 0 3px 8px rgba(43, 111, 159, 0.14);
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 4
+   Buyer / Seller main content surface
+========================================================= */
+
+.theme-buyer .main-content,
+.theme-seller .main-content {
+    background:
+        radial-gradient(circle at top right, rgba(197, 222, 245, 0.40), transparent 34%),
+        linear-gradient(180deg, #F7FBFF 0%, #EEF5FB 100%);
+}
+
+.theme-buyer .content-area,
+.theme-seller .content-area {
+    padding: 18px 20px 24px;
+}
+
+
+/* Page heading */
+
+.theme-buyer .page-title,
+.theme-seller .page-title {
+    color: #15324A;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.theme-buyer .page-subtitle,
+.theme-seller .page-subtitle {
+    color: #7A8FA2;
+    font-size: 12.5px;
+}
+
+
+/* Buyer marketplace hero */
+
+.theme-buyer .buyer-market-hero {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(244, 250, 255, 0.98) 0%,
+            rgba(222, 240, 252, 0.94) 55%,
+            rgba(200, 229, 247, 0.90) 100%
+        );
+
+    border: 1px solid rgba(184, 214, 233, 0.85);
+    border-radius: 18px;
+    padding: 26px 28px;
+    min-height: 120px;
+    box-shadow:
+        0 10px 24px rgba(53, 102, 145, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+.theme-buyer .buyer-hero-kicker {
+    color: #4C83A8;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+}
+
+.theme-buyer .buyer-hero-content h2 {
+    color: #14334D;
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 780;
+    letter-spacing: -0.025em;
+}
+
+
+/* Featured farms */
+
+.theme-buyer .storefront-toolbar {
+    margin-top: 14px;
+    margin-bottom: 10px;
+}
+
+.theme-buyer .storefront-section-title {
+    color: #17324D;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.theme-buyer .storefront-section-subtitle {
+    color: #7D91A3;
+    font-size: 11.5px;
+}
+
+
+/* Farm cards */
+
+.theme-buyer .storefront-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #DDE8F1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(45, 91, 130, 0.07);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-buyer .storefront-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(45, 91, 130, 0.11);
+}
+
+.theme-buyer .storefront-photo {
+    height: 155px;
+    object-fit: cover;
+}
+
+.theme-buyer .storefront-body {
+    padding: 12px 13px 13px;
+}
+
+.theme-buyer .storefront-name {
+    color: #17324D;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.theme-buyer .storefront-location {
+    color: #7C8FA2;
+    font-size: 11.5px;
+}
+
+.theme-buyer .storefront-price {
+    color: #1F6C9C;
+    font-size: 18px;
+    font-weight: 780;
+}
+
+.theme-buyer .storefront-stock {
+    color: #7C8FA2;
+    font-size: 11px;
+}
+
+
+/* Buyer farm action button */
+
+.theme-buyer .storefront-card .btn {
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2D79AA 0%, #3F9CBD 100%);
+    border: none;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.theme-buyer .storefront-card .btn:hover {
+    background: linear-gradient(135deg, #266B98 0%, #358BAB 100%);
+}
+
+
+/* Browse All Farms */
+
+.theme-buyer .storefront-toolbar .btn-outline-primary {
+    background: rgba(255,255,255,0.76);
+    border: 1px solid #C9DBE8;
+    color: #2A658D;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 650;
+}
+
+.theme-buyer .storefront-toolbar .btn-outline-primary:hover {
+    background: #EAF4FB;
+    border-color: #B8D3E5;
+    color: #205779;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 4.1
+   Buyer hero image
+========================================================= */
+
+.theme-buyer .buyer-market-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.theme-buyer .buyer-hero-content {
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.theme-buyer .buyer-hero-image {
+    min-height: 180px;
+    overflow: hidden;
+}
+
+.theme-buyer .buyer-hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .theme-buyer .buyer-market-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-buyer .buyer-hero-image {
+        min-height: 160px;
+    }
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 4.2
+   Compact Buyer Hero
+========================================================= */
+
+.theme-buyer .buyer-market-hero {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    min-height: 0;
+    height: 210px;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        110deg,
+        #F3FAFF 0%,
+        #E7F4FC 55%,
+        #DCEEF8 100%
+    );
+
+    border: 1px solid #CFE2EF;
+    box-shadow: 0 8px 20px rgba(48, 91, 128, 0.08);
+}
+
+.theme-buyer .buyer-hero-content {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.theme-buyer .buyer-hero-kicker {
+    margin-bottom: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    color: #4A83A9;
+    font-weight: 750;
+}
+
+.theme-buyer .buyer-hero-content h2 {
+    max-width: 430px;
+    margin: 0;
+    color: #163750;
+    font-size: 27px;
+    line-height: 1.12;
+    font-weight: 780;
+    letter-spacing: -0.025em;
+}
+
+.theme-buyer .buyer-hero-image {
+    height: 210px;
+    min-height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-buyer .buyer-hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        #E7F4FC 0%,
+        rgba(231, 244, 252, 0.45) 20%,
+        rgba(231, 244, 252, 0) 45%
+    );
+    pointer-events: none;
+}
+
+.theme-buyer .buyer-hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 900px) {
+    .theme-buyer .buyer-market-hero {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .theme-buyer .buyer-hero-image {
+        height: 170px;
+        min-height: 170px;
+    }
+
+    .theme-buyer .buyer-hero-image::before {
+        background: linear-gradient(
+            180deg,
+            #E7F4FC 0%,
+            rgba(231, 244, 252, 0) 35%
+        );
+    }
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 4.3
+   Softer hero image blend
+========================================================= */
+
+.theme-buyer .buyer-hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #EAF5FC 0%,
+        rgba(234, 245, 252, 0.96) 8%,
+        rgba(234, 245, 252, 0.82) 18%,
+        rgba(234, 245, 252, 0.58) 30%,
+        rgba(234, 245, 252, 0.30) 42%,
+        rgba(234, 245, 252, 0.10) 54%,
+        rgba(234, 245, 252, 0) 68%
+    );
+}
+
+.theme-buyer .buyer-hero-image img {
+    object-position: 60% center;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 4.4
+   Reference-style unified hero
+========================================================= */
+
+.theme-buyer .buyer-market-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    height: 220px;
+    min-height: 220px;
+
+    padding: 0;
+    overflow: hidden;
+
+    border-radius: 18px;
+    border: 1px solid #CFE2EF;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(241, 249, 255, 1) 0%,
+            rgba(241, 249, 255, 0.98) 30%,
+            rgba(241, 249, 255, 0.90) 42%,
+            rgba(241, 249, 255, 0.62) 55%,
+            rgba(241, 249, 255, 0.18) 70%,
+            rgba(241, 249, 255, 0.00) 82%
+        ),
+        url('/saltfarm_system/assets/css/img/farmbani.png');
+
+    background-size: cover;
+    background-position: center 48%;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 8px 20px rgba(48, 91, 128, 0.08);
+}
+
+.theme-buyer .buyer-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 52%;
+    padding: 28px 30px;
+}
+
+.theme-buyer .buyer-hero-kicker {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #4A83A9;
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.theme-buyer .buyer-hero-content h2 {
+    max-width: 470px;
+    margin: 0;
+
+    color: #173850;
+    font-size: 29px;
+    line-height: 1.12;
+    font-weight: 780;
+    letter-spacing: -0.025em;
+}
+
+.theme-buyer .buyer-hero-image {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .theme-buyer .buyer-market-hero {
+        height: 200px;
+        min-height: 200px;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(241, 249, 255, 0.98) 0%,
+                rgba(241, 249, 255, 0.90) 55%,
+                rgba(241, 249, 255, 0.30) 100%
+            ),
+            url('/saltfarm_system/assets/css/img/farmbani.png');
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .theme-buyer .buyer-hero-content {
+        width: 72%;
+        padding: 24px;
+    }
+
+    .theme-buyer .buyer-hero-content h2 {
+        font-size: 24px;
+    }
+}
+
+.theme-buyer .buyer-market-hero {
+    background-size: 60% auto;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-color: #EEF8FE;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 5
+   Featured Farm Cards
+========================================================= */
+
+.theme-buyer .storefront-grid {
+    gap: 14px;
+}
+
+.theme-buyer .storefront-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #DCE8F1;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow:
+        0 6px 18px rgba(48, 91, 128, 0.07);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.theme-buyer .storefront-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(48, 91, 128, 0.11);
+}
+
+.theme-buyer .storefront-photo {
+    height: 150px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.theme-buyer .storefront-body {
+    padding: 13px 14px 14px;
+}
+
+.theme-buyer .storefront-name {
+    margin-bottom: 3px;
+
+    color: #173750;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.theme-buyer .storefront-location {
+    margin-bottom: 10px;
+
+    color: #8498AA;
+    font-size: 11px;
+}
+
+.theme-buyer .storefront-price {
+    margin-bottom: 3px;
+
+    color: #2174A7;
+    font-size: 18px;
+    font-weight: 780;
+}
+
+.theme-buyer .storefront-stock {
+    margin-bottom: 11px;
+
+    color: #8093A5;
+    font-size: 11px;
+}
+
+.theme-buyer .storefront-card .btn {
+    width: 100%;
+    height: 36px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #2B75A5 0%,
+        #42A2C0 100%
+    );
+
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+
+    box-shadow: none;
+}
+
+.theme-buyer .storefront-card .btn:hover {
+    background: linear-gradient(
+        135deg,
+        #23668F 0%,
+        #378FAE 100%
+    );
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 6
+   Buyer welcome area
+========================================================= */
+
+.theme-buyer .home-top {
+    margin-bottom: 12px;
+}
+
+.theme-buyer .home-welcome-kicker {
+    margin: 0 0 2px;
+    color: #4F86AA;
+    font-size: 11.5px;
+    font-weight: 650;
+}
+
+.theme-buyer .home-welcome .page-title {
+    margin: 0;
+    color: #173750;
+    font-size: 23px;
+    font-weight: 780;
+    letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 6.1
+   Larger sidebar logo
+========================================================= */
+
+.theme-buyer .sidebar-logo,
+.theme-seller .sidebar-logo {
+    width: 125px;
+    max-width: 125px;
+    height: auto;
+}
+
+.theme-buyer .sidebar-brand,
+.theme-seller .sidebar-brand {
+    min-height: 112px;
+    padding: 14px 16px 12px;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 7
+   Reference-style topbar search + profile
+========================================================= */
+
+.theme-buyer .topbar,
+.theme-seller .topbar {
+    min-height: 72px;
+    padding: 12px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid #DCE8F1;
+
+    box-shadow: 0 3px 14px rgba(39, 83, 119, 0.035);
+}
+
+
+/* SEARCH */
+
+.theme-buyer .topbar-search-wrap,
+.theme-seller .topbar-search-wrap {
+    width: 390px;
+    max-width: 42%;
+}
+
+.theme-buyer .topbar-search-form,
+.theme-seller .topbar-search-form {
+    width: 100%;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 0 16px;
+
+    background: rgba(247, 251, 254, 0.95);
+    border: 1px solid #D5E4EF;
+    border-radius: 14px;
+
+    box-shadow:
+        0 3px 10px rgba(39, 83, 119, 0.035),
+        inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+.theme-buyer .topbar-search-form:focus-within,
+.theme-seller .topbar-search-form:focus-within {
+    background: #FFFFFF;
+    border-color: #AFCFE4;
+
+    box-shadow:
+        0 0 0 3px rgba(48, 129, 177, 0.07);
+}
+
+.theme-buyer .topbar-search-icon,
+.theme-seller .topbar-search-icon {
+    font-size: 15px;
+    color: #4E86AA;
+}
+
+.theme-buyer .topbar-search-input,
+.theme-seller .topbar-search-input {
+    height: 100%;
+
+    color: #244057;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.theme-buyer .topbar-search-input::placeholder,
+.theme-seller .topbar-search-input::placeholder {
+    color: #8297A8;
+}
+
+
+/* Hide the separate Search button like the reference */
+
+.theme-buyer .topbar-search-btn,
+.theme-seller .topbar-search-btn {
+    display: none;
+}
+
+
+/* PROFILE */
+
+.theme-buyer .top-profile-link,
+.theme-seller .top-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 5px 8px;
+    border-radius: 14px;
+
+    color: #18354D;
+    text-decoration: none;
+
+    transition: background 0.15s ease;
+}
+
+.theme-buyer .top-profile-link:hover,
+.theme-seller .top-profile-link:hover {
+    background: #EEF6FB;
+}
+
+
+/* Put avatar first like reference */
+
+.theme-buyer .top-profile-avatar,
+.theme-seller .top-profile-avatar {
+    order: 1;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #2E78A7 0%,
+        #4099B9 100%
+    );
+
+    color: #FFFFFF;
+    font-size: 15px;
+
+    box-shadow: 0 3px 9px rgba(41, 112, 158, 0.15);
+}
+
+.theme-buyer .top-profile-text,
+.theme-seller .top-profile-text {
+    order: 2;
+    text-align: left;
+}
+
+.theme-buyer .top-profile-name,
+.theme-seller .top-profile-name {
+    color: #17344C;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.theme-buyer .top-profile-chevron,
+.theme-seller .top-profile-chevron {
+    order: 3;
+
+    color: #70889A;
+    font-size: 11px;
+    margin-left: 2px;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 8
+   Compact Featured Farm Cards
+========================================================= */
+
+.theme-buyer .storefront-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 250px));
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.theme-buyer .storefront-card {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 15px;
+}
+
+.theme-buyer .storefront-photo {
+    height: 135px;
+}
+
+.theme-buyer .storefront-body {
+    padding: 12px 13px 13px;
+}
+
+@media (max-width: 1150px) {
+    .theme-buyer .storefront-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .theme-buyer .storefront-card {
+        max-width: none;
+    }
+}
+
+.theme-buyer .storefront-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.theme-buyer .storefront-card-link:hover {
+    color: inherit;
+}
+
+.theme-buyer .storefront-card-content {
+    padding: 12px 13px 4px;
+}
+
+.theme-buyer .storefront-card-action {
+    padding: 0 13px 13px;
+}
+
+/* =========================================================
+   UI REDESIGN — STEP 8.1
+   Fix Featured Farms spacing
+========================================================= */
+
+.theme-buyer .storefront-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.theme-buyer .storefront-card {
+    width: 100%;
+    max-width: none;
+}
+
+.theme-buyer .storefront-photo {
+    height: 140px;
+}
+
+/* ---------- PAGE HEADERS ---------- */
+
+.page-header {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+}
+
+.page-header::before {
+    display: none;
+}
+
+.page-title,
+h1 {
+    color: #162B3C;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.35px;
+}
+
+.page-subtitle {
+    color: #748493;
+    font-size: 12.5px;
+    margin-top: 3px;
+}
+
+
+/* ---------- CARDS ---------- */
+
+.card,
+.card-modern,
+.card-clean,
+.stat-card,
+.summary-card,
+.table-card,
+.premium-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-modern,
+.card-clean-body,
+.card-body {
+    padding: 15px;
+}
+
+.card-header,
+.card-clean-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #EDF1F4 !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-clean-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-clean-subtitle {
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+
+/* ---------- STAT CARDS ---------- */
+
+.summary-grid,
+.metric-grid {
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.summary-card,
+.stat-card {
+    padding: 12px 14px;
+    min-height: 98px;
+}
+
+.summary-card:hover,
+.stat-card:hover,
+.card-modern:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+}
+
+.summary-icon,
+.stat-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #EEF5FB;
+    color: #2C6A9C;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.summary-label,
+.stat-label {
+    color: #738392;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.summary-value,
+.stat-value {
+    color: #172A3A;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.summary-note,
+.stat-note {
+    color: #7C8A96;
+    font-size: 11px;
+}
+
+
+/* ---------- TABLES ---------- */
+
+.table-responsive {
+    border-radius: 12px;
+}
+
+.table thead th,
+.table-modern thead th,
+.orders-table th,
+.inventory-table th,
+.schedule-table th {
+    background: #F7F9FB;
+    color: #536473;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    padding: 10px 12px;
+}
+
+.table tbody td,
+.table-modern tbody td,
+.orders-table td,
+.inventory-table td,
+.schedule-table td {
+    color: #263A49;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #EDF1F4;
+}
+
+.table tbody tr:hover,
+.table-modern tbody tr:hover,
+.orders-table tbody tr:hover,
+.inventory-table tbody tr:hover,
+.schedule-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background: #164D73;
+    border-color: #164D73;
+}
+
+.btn-primary:hover {
+    background: #103E5E;
+    border-color: #103E5E;
+}
+
+.btn-outline-primary {
+    color: #164D73;
+    border-color: #B9CAD6;
+    background: #FFFFFF;
+}
+
+.btn-outline-primary:hover {
+    color: #164D73;
+    background: #F1F6F9;
+    border-color: #91ABBD;
+}
+
+.btn-success {
+    background: #24845C;
+    border-color: #24845C;
+}
+
+
+/* ---------- INPUTS ---------- */
+
+.form-control,
+.form-select {
+    min-height: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border-color: #DCE5EB;
+    font-size: 12.5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #6E9ABA;
+    box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.08);
+}
+
+.search-modern input,
+.orders-search input,
+.inventory-search input,
+.schedule-search input,
+.notif-search input,
+.browse-search input {
+    height: 38px;
+    border-radius: 9px;
+    background: #FFFFFF;
+}
+
+.search-modern input:focus,
+.orders-search input:focus,
+.inventory-search input:focus,
+.schedule-search input:focus,
+.notif-search input:focus,
+.browse-search input:focus {
+    border-color: #7AA1BE;
+    box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.08);
+}
+
+
+/* ---------- TOOLBARS ---------- */
+
+.toolbar-clean,
+.orders-toolbar,
+.inventory-toolbar,
+.schedule-toolbar,
+.notif-toolbar,
+.toolbar-card {
+    border-radius: 12px;
+    padding: 11px 14px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 12px;
+}
+
+.toolbar-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ---------- STATUS BADGES ---------- */
+
+.badge,
+.badge-soft,
+.status-pill {
+    padding: 5px 8px;
+    font-size: 10.5px;
+    font-weight: 650;
+}
+
+.soft-green,
+.status-green {
+    background: #EAF6EF;
+    color: #24754F;
+}
+
+.soft-orange,
+.status-orange {
+    background: #FFF4E1;
+    color: #9B6819;
+}
+
+.soft-blue,
+.status-blue {
+    background: #EAF2FA;
+    color: #356B95;
+}
+
+.soft-red,
+.status-red {
+    background: #FAECEC;
+    color: #A94B4B;
+}
+
+.soft-gray,
+.status-gray {
+    background: #EFF2F4;
+    color: #667681;
+}
+
+
+/* ---------- NOTIFICATION BADGE ---------- */
+
+.sidebar-badge {
+    background: #D9534F;
+    min-width: 17px;
+    height: 17px;
+    font-size: 9.5px;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+    .content-area {
+        padding: 15px;
+    }
+}
+
+/* CONSISTENT FORM FONTS */
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* PANEL REVISION: TYPOGRAPHY HIERARCHY */
+
+/* Main page title */
+.content-area h1,
+.content-area .page-title {
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+/* Section heading */
+.content-area h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Smaller heading */
+.content-area h3 {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.4;
+}
